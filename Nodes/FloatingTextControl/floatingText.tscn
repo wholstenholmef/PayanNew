@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3 uid="uid://chn1k4cmil20a"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_yubh3"]
+light_mode = 1
+
+[node name="FloatingText" type="RichTextLabel"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_yubh3")
+custom_minimum_size = Vector2(89.545, 0)
+offset_right = 112.0
+offset_bottom = 96.0
+pivot_offset = Vector2(56, 24)
+size_flags_horizontal = 0
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "+15"
+scroll_active = false
+horizontal_alignment = 1
+justification_flags = 131

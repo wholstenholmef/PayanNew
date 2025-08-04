@@ -1,0 +1,114 @@
+[gd_scene load_steps=5 format=3 uid="uid://is536er0drge"]
+
+[ext_resource type="Script" uid="uid://4ss3pdlhusb4" path="res://HUD/hud_layer.gd" id="1_qtamg"]
+[ext_resource type="Texture2D" uid="uid://b5nsxca0j8xsg" path="res://HUD/panel.png" id="2_qxhxw"]
+[ext_resource type="PackedScene" uid="uid://bak30dnwiibq6" path="res://HUD/PayanButton/unitButtons/cooker_button.tscn" id="3_qtamg"]
+[ext_resource type="PackedScene" uid="uid://cbe8xbeork1v0" path="res://HUD/PayanButton/unitButtons/guard_button.tscn" id="4_qxhxw"]
+
+[node name="HUDControl" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("1_qtamg")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="screenMarginLeft" type="MarginContainer" parent="MarginContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(224, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/screenMarginLeft"]
+layout_mode = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.392157)
+
+[node name="screenMarginRight" type="MarginContainer" parent="MarginContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(224, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/screenMarginRight"]
+layout_mode = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.392157)
+
+[node name="mainPanelControl" type="Control" parent="MarginContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="mainPanelMargin" type="MarginContainer" parent="MarginContainer/mainPanelControl"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+offset_right = 1152.0
+offset_bottom = 160.0
+size_flags_vertical = 8
+theme_override_constants/margin_top = 0
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/mainPanelControl/mainPanelMargin"]
+layout_mode = 2
+size_flags_vertical = 8
+texture = ExtResource("2_qxhxw")
+stretch_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/mainPanelControl/mainPanelMargin"]
+custom_minimum_size = Vector2(96, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/margin_top = -16
+
+[node name="foodPointsLabel" type="RichTextLabel" parent="MarginContainer/mainPanelControl/mainPanelMargin/MarginContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 1
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "0"
+horizontal_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/mainPanelControl/mainPanelMargin"]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_top = 12
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/mainPanelControl/mainPanelMargin/MarginContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="PayanButton" parent="MarginContainer/mainPanelControl/mainPanelMargin/MarginContainer2/HBoxContainer" instance=ExtResource("4_qxhxw")]
+layout_mode = 2
+
+[node name="cookerButton" parent="MarginContainer/mainPanelControl/mainPanelMargin/MarginContainer2/HBoxContainer" instance=ExtResource("3_qtamg")]
+layout_mode = 2
+
+[connection signal="gui_input" from="MarginContainer/screenMarginLeft" to="." method="_on_screen_margin_left_gui_input"]
+[connection signal="mouse_entered" from="MarginContainer/screenMarginLeft" to="." method="_on_screen_margin_left_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/screenMarginLeft" to="." method="_on_screen_margin_mouse_exited"]
+[connection signal="gui_input" from="MarginContainer/screenMarginRight" to="." method="_on_screen_margin_right_gui_input"]
+[connection signal="mouse_entered" from="MarginContainer/screenMarginRight" to="." method="_on_screen_margin_right_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/screenMarginRight" to="." method="_on_screen_margin_mouse_exited"]
+[connection signal="mouse_entered" from="MarginContainer/mainPanelControl" to="." method="_on_main_panel_control_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/mainPanelControl" to="." method="_on_main_panel_control_mouse_exited"]

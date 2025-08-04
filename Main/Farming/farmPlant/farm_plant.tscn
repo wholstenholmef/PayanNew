@@ -1,0 +1,294 @@
+[gd_scene load_steps=11 format=3 uid="uid://cpikrjo6w54nt"]
+
+[ext_resource type="Script" uid="uid://blqbfdbbr41ry" path="res://Main/Farming/farmPlant/farm_plant.gd" id="1_8jph7"]
+[ext_resource type="Texture2D" uid="uid://ckmr6glpeirpc" path="res://Main/Farming/farmPlant/growing_sticks.png" id="1_jwig3"]
+[ext_resource type="Texture2D" uid="uid://bdjj5vv1swg2n" path="res://Main/Farming/farmPlant/growing_plant.png" id="2_8jph7"]
+[ext_resource type="Texture2D" uid="uid://cphf7tgrc0sk2" path="res://Main/Farming/farmPlant/dirt.png" id="3_w7hy4"]
+[ext_resource type="PackedScene" uid="uid://chtthvp7mvy1e" path="res://Main/Farming/vegetableBase/vegetableBase.tscn" id="5_i2n12"]
+[ext_resource type="AudioStream" uid="uid://psgn131fdwch" path="res://Assets/SFX/vegetable_pop.wav" id="6_7suav"]
+
+[sub_resource type="Animation" id="Animation_i2n12"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/plantSprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ProgressBar:value")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprites/dirtSprite:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprites/dirtSprite:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprites/sticksSprite:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprites/sticksSprite:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sprites/plantSprite:skew")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Sprites/plantSprite:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_uxcnr"]
+resource_name = "grow_animation"
+length = 3.5
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/plantSprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.2, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1), Vector2(1.5, 1.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ProgressBar:value")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 100.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprites/plantSprite:skew")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5, 2.5, 2.7, 2.9, 3.1, 3.2),
+"transitions": PackedFloat32Array(0.5, -2, -2, -2, -2, -2, -2, 1),
+"update": 0,
+"values": [0.0, 0.174533, -0.174533, 0.174533, -0.174533, 0.174533, -0.174533, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprites/plantSprite:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(3.2, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(3.35),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"produce_plant"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_7suav"]
+resource_name = "spawn"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/dirtSprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprites/dirtSprite:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprites/sticksSprite:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [Vector2(0, -48), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprites/sticksSprite:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7suav"]
+_data = {
+&"RESET": SubResource("Animation_i2n12"),
+&"grow_animation": SubResource("Animation_uxcnr"),
+&"spawn": SubResource("Animation_7suav")
+}
+
+[node name="plantNode" type="Node2D"]
+script = ExtResource("1_8jph7")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_7suav")
+}
+
+[node name="Sprites" type="Node2D" parent="."]
+position = Vector2(0, -8)
+
+[node name="sticksSprite" type="Sprite2D" parent="Sprites"]
+texture = ExtResource("1_jwig3")
+offset = Vector2(0, -24)
+
+[node name="plantSprite" type="Sprite2D" parent="Sprites"]
+unique_name_in_owner = true
+position = Vector2(0, -12)
+scale = Vector2(1e-05, 1e-05)
+texture = ExtResource("2_8jph7")
+offset = Vector2(0, -24)
+
+[node name="dirtSprite" type="Sprite2D" parent="Sprites"]
+texture = ExtResource("3_w7hy4")
+offset = Vector2(0, -24)
+
+[node name="vegetableNode" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="VegetableBase" parent="vegetableNode" instance=ExtResource("5_i2n12")]
+visible = false
+
+[node name="VegetableBase2" parent="vegetableNode" instance=ExtResource("5_i2n12")]
+visible = false
+
+[node name="VegetableBase3" parent="vegetableNode" instance=ExtResource("5_i2n12")]
+visible = false
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+visible = false
+offset_left = -32.0
+offset_top = 2.0
+offset_right = 32.0
+offset_bottom = 14.0
+show_percentage = false
+
+[node name="growTimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="delaySpawnTimer" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="vegetablePopSFX" type="AudioStreamPlayer2D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("6_7suav")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="delaySpawnTimer" to="." method="_on_delay_spawn_timer_timeout"]

@@ -1,0 +1,458 @@
+[gd_scene load_steps=28 format=3 uid="uid://dme0k8e2m48ps"]
+
+[ext_resource type="Script" uid="uid://bd8ifxr4wh6cj" path="res://Main/Structures/CookingPot/cooking_pot.gd" id="1_nl3co"]
+[ext_resource type="Texture2D" uid="uid://x12iq1wki04w" path="res://Main/Structures/CookingPot/pot_shadow.png" id="2_if60d"]
+[ext_resource type="Texture2D" uid="uid://xgtn0rlmwcyt" path="res://Assets/LightTextures/fire_light_160_sheet.png" id="2_qkqiw"]
+[ext_resource type="Texture2D" uid="uid://bi6805orjqugh" path="res://Main/Structures/CookingPot/pot_bricks_floor.png" id="2_vb0qx"]
+[ext_resource type="Texture2D" uid="uid://cn0aikdwhjotw" path="res://Main/Structures/CookingPot/pot_decorations.png" id="4_kjkwg"]
+[ext_resource type="Texture2D" uid="uid://dents8gf76nxq" path="res://Main/Structures/CookingPot/pot_bricks_front.png" id="4_qkqiw"]
+[ext_resource type="Texture2D" uid="uid://xwald748hhru" path="res://Main/Structures/CookingPot/pot_holder.png" id="5_vb0qx"]
+[ext_resource type="Texture2D" uid="uid://y2iushbcdudr" path="res://Main/Structures/CookingPot/pot_01.png" id="6_qkqiw"]
+[ext_resource type="Texture2D" uid="uid://ps4kmn0tvbkq" path="res://Main/Structures/CookingPot/fire_sheet.png" id="7_l4e1f"]
+[ext_resource type="Texture2D" uid="uid://hh7mqsup6t2g" path="res://Main/Structures/CookingPot/pot_02.png" id="7_ngo5f"]
+[ext_resource type="AudioStream" uid="uid://ctomyx6437gv2" path="res://Assets/SFX/cooking_pot.wav" id="11_qkqiw"]
+[ext_resource type="AudioStream" uid="uid://ckrbn36r14p7t" path="res://Assets/SFX/cooking_pot_collected.wav" id="12_l4e1f"]
+[ext_resource type="AudioStream" uid="uid://bgycme4i5ycjk" path="res://Assets/SFX/pot_drop.wav" id="12_ngo5f"]
+
+[sub_resource type="Animation" id="Animation_g86ts"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("cookingPotSprites/shadowSprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("cookingPotSprites/bricksSprite:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("cookingPotSprites/bricksSprite:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("cookingPotSprites/holderSprite:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("cookingPotSprites/holderSprite:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("cookingPotSprites/AnimatedSprite2D:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("cookingPotSprites/lightSprite:frame")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("cookingPotSprites/lightSprite:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4, 3)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("cookingPotSprites/campfireSprite:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("cookingPotSprites/lightSprite:self_modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("cookingPotSprites/AnimatedSprite2D:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ngo5f"]
+resource_name = "loop"
+length = 2.0
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("cookingPotSprites/lightSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [1, 0, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("cookingPotSprites/lightSprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(-2, -2, 1),
+"update": 0,
+"values": [Vector2(4, 3), Vector2(4.15, 3.113), Vector2(4, 3)]
+}
+
+[sub_resource type="Animation" id="Animation_if60d"]
+resource_name = "spawn"
+length = 1.55
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("cookingPotSprites/shadowSprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.784314)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("cookingPotSprites/bricksSprite:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("cookingPotSprites/bricksSprite:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [Vector2(0, -96), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("cookingPotSprites/holderSprite:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -128), Vector2(0, -128), Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("cookingPotSprites/holderSprite:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("cookingPotSprites/AnimatedSprite2D:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.7, 1.15, 1.25, 1.35, 1.45, 1.55),
+"transitions": PackedFloat32Array(1, 2, 0.5, 2, 0.5, 2, 1),
+"update": 0,
+"values": [Vector2(0, -128), Vector2(0, -128), Vector2(0, 0), Vector2(0, -16), Vector2(0, 0), Vector2(0, -8), Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("cookingPotSprites/AnimatedSprite2D:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.7, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("cookingPotSprites/campfireSprite:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("cookingPotSprites/lightSprite:self_modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.55),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kjkwg"]
+_data = {
+&"RESET": SubResource("Animation_g86ts"),
+&"loop": SubResource("Animation_ngo5f"),
+&"spawn": SubResource("Animation_if60d")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_avxpb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_qkqiw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ngo5f")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qkqiw"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cj55f"]
+atlas = ExtResource("7_l4e1f")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sw0ji"]
+atlas = ExtResource("7_l4e1f")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgfhd"]
+atlas = ExtResource("7_l4e1f")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ahhw2"]
+atlas = ExtResource("7_l4e1f")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2u1yh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cj55f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sw0ji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgfhd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ahhw2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vb0qx"]
+blend_mode = 1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nsp6u"]
+radius = 32.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ngo5f"]
+radius = 256.0
+
+[node name="cookingPot" type="StaticBody2D" groups=["CookingPot"]]
+script = ExtResource("1_nl3co")
+
+[node name="foodTickTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 1.5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {
+&"": SubResource("AnimationLibrary_kjkwg")
+}
+
+[node name="floorBrickSprite" type="Sprite2D" parent="."]
+z_index = -1
+texture = ExtResource("2_vb0qx")
+
+[node name="cookingPotSprites" type="Node2D" parent="."]
+position = Vector2(0, -40)
+
+[node name="shadowSprite" type="Sprite2D" parent="cookingPotSprites"]
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("2_if60d")
+
+[node name="bricksSprite" type="Sprite2D" parent="cookingPotSprites"]
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("4_qkqiw")
+
+[node name="decorationsSprite" type="Sprite2D" parent="cookingPotSprites"]
+visible = false
+texture = ExtResource("4_kjkwg")
+
+[node name="holderSprite" type="Sprite2D" parent="cookingPotSprites"]
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("5_vb0qx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="cookingPotSprites"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+sprite_frames = SubResource("SpriteFrames_avxpb")
+autoplay = "default"
+frame_progress = 0.168421
+
+[node name="campfireSprite" type="AnimatedSprite2D" parent="cookingPotSprites"]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_qkqiw")
+sprite_frames = SubResource("SpriteFrames_2u1yh")
+autoplay = "default"
+frame_progress = 0.0743783
+
+[node name="lightSprite" type="Sprite2D" parent="cookingPotSprites"]
+modulate = Color(1, 0.266833, 0.17, 0.607843)
+self_modulate = Color(1, 1, 1, 0)
+show_behind_parent = true
+z_index = 1
+z_as_relative = false
+material = SubResource("CanvasItemMaterial_vb0qx")
+position = Vector2(0, 37)
+scale = Vector2(4, 3)
+texture = ExtResource("2_qkqiw")
+hframes = 2
+frame = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -22)
+shape = SubResource("CircleShape2D_nsp6u")
+disabled = true
+
+[node name="Marker2D" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -39)
+
+[node name="cookingPotSFX" type="AudioStreamPlayer2D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("11_qkqiw")
+max_distance = 512.0
+
+[node name="vegetableCollectedSFX" type="AudioStreamPlayer2D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("12_l4e1f")
+max_distance = 512.0
+max_polyphony = 5
+
+[node name="hitSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("12_ngo5f")
+
+[node name="nearbyVegetablesArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="nearbyVegetablesArea"]
+shape = SubResource("CircleShape2D_ngo5f")
+
+[connection signal="timeout" from="foodTickTimer" to="." method="_on_food_tick_timer_timeout"]
+[connection signal="area_entered" from="nearbyVegetablesArea" to="." method="_on_nearby_vegetables_area_area_entered"]

@@ -1,0 +1,59 @@
+[gd_scene load_steps=12 format=3 uid="uid://dyevijtdlhsuf"]
+
+[ext_resource type="PackedScene" uid="uid://42aocntvgmwa" path="res://Main/Misak/misak_character.tscn" id="1_vvojp"]
+[ext_resource type="Script" uid="uid://bv6wcik7hmhpx" path="res://Main/Misak/Guard/misak_guard.gd" id="2_rqaii"]
+[ext_resource type="AnimationLibrary" uid="uid://ds1c72w0fcpyl" path="res://Main/Misak/Guard/Guard.res" id="2_uy3il"]
+[ext_resource type="Resource" uid="uid://dsocxdow5ohk" path="res://Main/Misak/Guard/GuardStats.tres" id="3_m1j0p"]
+[ext_resource type="AnimationLibrary" uid="uid://ph6ldh63ncyl" path="res://Main/Misak/misakBaseAnimations.res" id="3_rqaii"]
+[ext_resource type="Script" uid="uid://b1fhqdxhgb6y3" path="res://Main/Misak/MisakState/attacking.gd" id="3_yysei"]
+[ext_resource type="Texture2D" uid="uid://cft5440gh8wu4" path="res://Main/Misak/Guard/guard_body.png" id="4_yysei"]
+[ext_resource type="Texture2D" uid="uid://c2scubei7a1tr" path="res://Main/Misak/Weapons/cane_slash.png" id="6_l7yjv"]
+[ext_resource type="Texture2D" uid="uid://w5gdmq3th40h" path="res://Main/Misak/Guard/guard_head_sheet.png" id="7_aep5x"]
+[ext_resource type="Texture2D" uid="uid://h71eanhogh46" path="res://Main/Misak/Weapons/cane.png" id="8_m1j0p"]
+[ext_resource type="AudioStream" uid="uid://dyf3q4j0kfr5c" path="res://Assets/SFX/pole_swoosh.wav" id="11_m1j0p"]
+
+[node name="misakGuard" instance=ExtResource("1_vvojp")]
+script = ExtResource("2_rqaii")
+stats = ExtResource("3_m1j0p")
+
+[node name="Attacking" type="Node" parent="stateMachine" index="4"]
+script = ExtResource("3_yysei")
+
+[node name="AnimationPlayer" parent="." index="2"]
+libraries = {
+&"Guard": ExtResource("2_uy3il"),
+&"misakBaseAnimations": ExtResource("3_rqaii")
+}
+
+[node name="bodySprite" parent="pivotNode" index="0"]
+texture = ExtResource("4_yysei")
+
+[node name="weaponSprite" parent="pivotNode" index="1"]
+z_index = 0
+position = Vector2(23, -2)
+texture = ExtResource("8_m1j0p")
+offset = Vector2(0, -40)
+
+[node name="slashLeft" type="Sprite2D" parent="pivotNode/weaponSprite" index="0"]
+modulate = Color(1, 1, 1, 0)
+show_behind_parent = true
+scale = Vector2(2, 2)
+texture = ExtResource("6_l7yjv")
+offset = Vector2(-24, -16)
+
+[node name="slashRight" type="Sprite2D" parent="pivotNode/weaponSprite" index="1"]
+modulate = Color(1, 1, 1, 0)
+show_behind_parent = true
+scale = Vector2(2, 2)
+texture = ExtResource("6_l7yjv")
+offset = Vector2(24, -16)
+flip_h = true
+
+[node name="headSprite" parent="pivotNode/Node2D" index="0"]
+position = Vector2(0, -3)
+texture = ExtResource("7_aep5x")
+hframes = 3
+
+[node name="swingSFX" type="AudioStreamPlayer2D" parent="." index="6"]
+unique_name_in_owner = true
+stream = ExtResource("11_m1j0p")

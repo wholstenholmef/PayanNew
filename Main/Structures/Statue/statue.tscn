@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://bim3aaourvo2y"]
+
+[ext_resource type="Script" uid="uid://b6rxh8rmvd0ws" path="res://Main/Structures/Statue/statue.gd" id="1_2br1c"]
+[ext_resource type="Texture2D" uid="uid://634cxn2lpbhm" path="res://Main/Structures/Statue/stone.png" id="1_qyf7p"]
+[ext_resource type="Texture2D" uid="uid://dmhhjo728dch4" path="res://Main/Structures/Statue/statue.png" id="2_2br1c"]
+[ext_resource type="AudioStream" uid="uid://my15fendoh6c" path="res://Assets/SFX/stone_hit.wav" id="4_qotks"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qyf7p"]
+size = Vector2(134, 114)
+
+[node name="Statue" type="StaticBody2D" groups=["PlayerTarget", "Statue"]]
+script = ExtResource("1_2br1c")
+
+[node name="stoneSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(42, -12)
+texture = ExtResource("1_qyf7p")
+
+[node name="statueSprite" type="Sprite2D" parent="stoneSprite"]
+unique_name_in_owner = true
+position = Vector2(-42, 12)
+texture = ExtResource("2_2br1c")
+offset = Vector2(24, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(42, -12)
+shape = SubResource("RectangleShape2D_qyf7p")
+
+[node name="CenterMarker" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(27, -115)
+
+[node name="hitSFX" type="AudioStreamPlayer2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(27, -115)
+stream = ExtResource("4_qotks")
+max_distance = 512.0
+max_polyphony = 5

@@ -1,0 +1,50 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Payan"
+run/main_scene="uid://bvjncjifmce05"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Cursor="*res://Theme/Cursors/Cursor.tscn"
+Global="*res://Main/Global.gd"
+GlobalFloatingTextControl="*res://Nodes/FloatingTextControl/floatingTextControl.tscn"
+
+[debug]
+
+gdscript/warnings/unassigned_variable=2
+gdscript/warnings/untyped_declaration=2
+gdscript/warnings/unsafe_property_access=2
+gdscript/warnings/unsafe_method_access=2
+gdscript/warnings/unsafe_cast=2
+gdscript/warnings/unsafe_call_argument=2
+gdscript/warnings/narrowing_conversion=0
+
+[display]
+
+window/stretch/mode="canvas_items"
+
+[global_group]
+
+EnemyTarget=""
+PlayerTarget=""
+
+[gui]
+
+theme/custom_font="uid://4y1h5h1bp3u2"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

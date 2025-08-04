@@ -1,0 +1,28 @@
+[gd_scene load_steps=8 format=3 uid="uid://dtjh5tmi0tu8q"]
+
+[ext_resource type="PackedScene" uid="uid://42aocntvgmwa" path="res://Main/Misak/misak_character.tscn" id="1_ptcoh"]
+[ext_resource type="Texture2D" uid="uid://dovixfl6ovgo2" path="res://Main/Misak/Cooker/cooker_body.png" id="2_h5edr"]
+[ext_resource type="Script" uid="uid://bt3wciy2si60c" path="res://Main/Misak/MisakState/cooking.gd" id="2_n2rf3"]
+[ext_resource type="Script" uid="uid://b5qit62v5fpdt" path="res://Main/Misak/Cooker/misak_cooker.gd" id="2_ow2ao"]
+[ext_resource type="Resource" uid="uid://skqjvlbrxxas" path="res://Main/Misak/Cooker/CookerStats.tres" id="3_2phvw"]
+[ext_resource type="Texture2D" uid="uid://dttjxacgrtaix" path="res://Main/Misak/Cooker/cooker_head.png" id="3_n2rf3"]
+[ext_resource type="Script" uid="uid://clhda8fq027sh" path="res://Main/Misak/MisakState/picking_vegetable.gd" id="4_ow2ao"]
+
+[node name="misakCooker" instance=ExtResource("1_ptcoh")]
+script = ExtResource("2_ow2ao")
+stats = ExtResource("3_2phvw")
+
+[node name="Cooking" type="Node" parent="stateMachine" index="4"]
+script = ExtResource("2_n2rf3")
+
+[node name="PickingVegetable" type="Node" parent="stateMachine" index="5"]
+script = ExtResource("4_ow2ao")
+
+[node name="bodySprite" parent="pivotNode" index="0"]
+texture = ExtResource("2_h5edr")
+
+[node name="Node2D" parent="pivotNode" index="2"]
+position = Vector2(0, -67)
+
+[node name="headSprite" parent="pivotNode/Node2D" index="0"]
+texture = ExtResource("3_n2rf3")

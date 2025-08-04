@@ -1,0 +1,115 @@
+[gd_scene load_steps=6 format=3 uid="uid://cyr5n3fkmbeyf"]
+
+[ext_resource type="Texture2D" uid="uid://dyf8fyim1xaww" path="res://HUD/PayanButton/Assets/button.png" id="1_ac1u0"]
+[ext_resource type="Script" uid="uid://bphqniw5wyvv2" path="res://HUD/PayanButton/MisakButton.gd" id="2_tqsm7"]
+[ext_resource type="Texture2D" uid="uid://c3b1wcnj8od7s" path="res://HUD/PayanButton/Assets/payan_border.png" id="3_fkl8t"]
+[ext_resource type="PackedScene" uid="uid://xveqvp5thlr0" path="res://Nodes/FloatingTextControl/floatingTextControl.tscn" id="4_tqsm7"]
+[ext_resource type="AudioStream" uid="uid://d4jmo7by51gxj" path="res://Assets/SFX/call_whistle.wav" id="5_fkl8t"]
+
+[node name="PayanButton" type="TextureButton"]
+clip_children = 2
+z_index = 1
+custom_minimum_size = Vector2(72, 120)
+offset_right = 72.0
+offset_bottom = 120.0
+pivot_offset = Vector2(36, 60)
+mouse_filter = 1
+texture_normal = ExtResource("1_ac1u0")
+stretch_mode = 3
+script = ExtResource("2_tqsm7")
+
+[node name="borderTexture" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+show_behind_parent = true
+top_level = true
+custom_minimum_size = Vector2(72, 120)
+layout_mode = 0
+offset_right = 72.0
+offset_bottom = 120.0
+pivot_offset = Vector2(36, 60)
+mouse_filter = 2
+texture = ExtResource("3_fkl8t")
+stretch_mode = 3
+
+[node name="buttonDecorations" type="TextureRect" parent="."]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="unitIconControl" type="Control" parent="MarginContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="unitIconTexture" type="TextureRect" parent="MarginContainer/unitIconControl"]
+unique_name_in_owner = true
+z_index = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset = Vector2(32, 32)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_bottom = -12
+
+[node name="Label" type="Label" parent="MarginContainer2"]
+unique_name_in_owner = true
+z_index = 1
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="cooldownColor" type="ColorRect" parent="."]
+unique_name_in_owner = true
+clip_children = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 1e-05)
+mouse_filter = 2
+color = Color(0, 0, 0, 0.784314)
+
+[node name="floatingTextControl" parent="." instance=ExtResource("4_tqsm7")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="BoughtSFX" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("5_fkl8t")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]

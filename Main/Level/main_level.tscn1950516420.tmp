@@ -1,0 +1,442 @@
+[gd_scene load_steps=29 format=3 uid="uid://bvjncjifmce05"]
+
+[ext_resource type="PackedScene" uid="uid://is536er0drge" path="res://HUD/HUDControl.tscn" id="1_5cx1d"]
+[ext_resource type="PackedScene" uid="uid://cpikrjo6w54nt" path="res://Main/Farming/farmPlant/farm_plant.tscn" id="1_32uid"]
+[ext_resource type="Texture2D" uid="uid://b1hmnqgjgnjhf" path="res://Backgrounds/sun.png" id="1_gpy20"]
+[ext_resource type="Script" uid="uid://dfmvyvq4regmu" path="res://Main/Level/main_level.gd" id="1_kx5qw"]
+[ext_resource type="Texture2D" uid="uid://boj7wtiqma16i" path="res://Main/Level/grass_background.png" id="2_2pblp"]
+[ext_resource type="Texture2D" uid="uid://dp0qh7emljxub" path="res://Backgrounds/sun_decoration.png" id="2_5cx1d"]
+[ext_resource type="PackedScene" uid="uid://dme0k8e2m48ps" path="res://Main/Structures/CookingPot/cookingPot.tscn" id="2_o0shw"]
+[ext_resource type="Texture2D" uid="uid://jvpk3l8xfaev" path="res://Backgrounds/sky_day_background.png" id="3_cjcq4"]
+[ext_resource type="Texture2D" uid="uid://baqwgcgqtk2uh" path="res://Backgrounds/moon.png" id="3_kx5qw"]
+[ext_resource type="Script" uid="uid://dit8md8o7jd86" path="res://Main/Level/levelCamera.gd" id="3_la1xe"]
+[ext_resource type="Shader" uid="uid://vcxgllcqti1e" path="res://Main/Level/circle_transition.gdshader" id="5_5cx1d"]
+[ext_resource type="PackedScene" uid="uid://s7py133bgb13" path="res://Main/Enemies/GhostBase.tscn" id="8_8eley"]
+[ext_resource type="Texture2D" uid="uid://bkrqrxnpqijmp" path="res://Backgrounds/parallax_03.png" id="8_uolew"]
+[ext_resource type="Texture2D" uid="uid://buwbs3qp04a8q" path="res://Backgrounds/parallax_02.png" id="9_cjcq4"]
+[ext_resource type="Texture2D" uid="uid://du74ef1fmhxa5" path="res://Backgrounds/sky_night_background.png" id="9_slok0"]
+[ext_resource type="PackedScene" uid="uid://d03bs6qdiajfo" path="res://Main/Chiva/Chiva.tscn" id="10_gpy20"]
+[ext_resource type="Texture2D" uid="uid://3ntg66gsjepm" path="res://Backgrounds/parallax_01.png" id="10_slok0"]
+[ext_resource type="PackedScene" uid="uid://bim3aaourvo2y" path="res://Main/Structures/Statue/statue.tscn" id="18_dqdmf"]
+[ext_resource type="Script" uid="uid://b6rxh8rmvd0ws" path="res://Main/Structures/Statue/statue.gd" id="19_ciqnq"]
+
+[sub_resource type="Animation" id="Animation_kx5qw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/circleRect:material:shader_parameter/circle_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.05]
+}
+
+[sub_resource type="Animation" id="Animation_cjcq4"]
+resource_name = "fade_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/circleRect:material:shader_parameter/circle_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-0.5, 1),
+"update": 0,
+"values": [0.0, 1.05]
+}
+
+[sub_resource type="Animation" id="Animation_5cx1d"]
+resource_name = "fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/circleRect:material:shader_parameter/circle_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [1.05, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_slok0"]
+_data = {
+&"RESET": SubResource("Animation_kx5qw"),
+&"fade_in": SubResource("Animation_cjcq4"),
+&"fade_out": SubResource("Animation_5cx1d")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8eley"]
+shader = ExtResource("5_5cx1d")
+shader_parameter/circle_size = 1.05
+shader_parameter/screen_width = 1152.0
+shader_parameter/screen_height = 648.0
+
+[sub_resource type="Animation" id="Animation_uolew"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Path2D2/sunPathFollow:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Path2D2/moonPathFollow:progress_ratio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Path2D2/sunPathFollow/sunSprite:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Path2D2/sunPathFollow/sunDecorationsSprite:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Path2D2/moonPathFollow/Sprite2D:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../../CanvasModulate:color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_t7iqt"]
+resource_name = "default"
+length = 24.0
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Path2D2/sunPathFollow:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6, 12, 18, 24, 29.0667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.5, -0.25, 0.0, 0.25, 0.5, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Path2D2/moonPathFollow:progress_ratio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 6, 12, 18, 24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.25, 0.5, 0.75, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Path2D2/sunPathFollow/sunSprite:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(6, 18, 18.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 12.5664, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Path2D2/sunPathFollow/sunDecorationsSprite:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(6, 18),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -6.28319]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Path2D2/moonPathFollow/Sprite2D:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(5.9, 6, 18),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [6.28319, 0.0, 0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../../CanvasModulate:color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 4, 6, 8, 12, 17, 18, 24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.207843, 0.427451, 0.870588, 1), Color(0.176471, 0.101961, 0.541176, 1), Color(0.39, 0.29055, 0.1911, 1), Color(1, 0.678, 0.08, 1), Color(1, 1, 1, 1), Color(0.87, 0.57594, 0.1914, 1), Color(0.176471, 0.101961, 0.541176, 1), Color(0.2088, 0.4292, 0.87, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../../Backgrounds/daySkyParallax/daySkySprite:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(4, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../../Backgrounds/nightSkyParallax/nightSkySprite:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 4, 9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cjcq4"]
+_data = {
+&"RESET": SubResource("Animation_uolew"),
+&"default": SubResource("Animation_t7iqt")
+}
+
+[sub_resource type="Curve2D" id="Curve2D_slok0"]
+_data = {
+"points": PackedVector2Array(0, 0, 256, 0, 576, 64, 0, 0, 0, 0, 1088, 256, 0, 0, 0, 0, 64, 256, -256, 0, 0, 0, 576, 64)
+}
+point_count = 4
+
+[node name="MainLevel" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_kx5qw")
+metadata/_edit_vertical_guides_ = [1152.0, 576.0]
+metadata/_edit_horizontal_guides_ = [486.0]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUDControl" parent="CanvasLayer" instance=ExtResource("1_5cx1d")]
+
+[node name="transitionLayer" type="CanvasLayer" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="transitionLayer"]
+libraries = {
+&"": SubResource("AnimationLibrary_slok0")
+}
+autoplay = "fade_in"
+
+[node name="MarginContainer" type="MarginContainer" parent="transitionLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="circleRect" type="ColorRect" parent="transitionLayer/MarginContainer"]
+material = SubResource("ShaderMaterial_8eley")
+layout_mode = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 342)
+limit_left = 0
+limit_top = 0
+limit_right = 2304
+limit_bottom = 648
+limit_smoothed = true
+editor_draw_limits = true
+script = ExtResource("3_la1xe")
+
+[node name="dayNightCycleLayer" type="Node2D" parent="Camera2D"]
+z_index = -3
+position = Vector2(-576, -342)
+
+[node name="dayCycleAnimationPlayer" type="AnimationPlayer" parent="Camera2D/dayNightCycleLayer"]
+unique_name_in_owner = true
+libraries = {
+&"": SubResource("AnimationLibrary_cjcq4")
+}
+autoplay = "default"
+
+[node name="Path2D2" type="Path2D" parent="Camera2D/dayNightCycleLayer"]
+curve = SubResource("Curve2D_slok0")
+
+[node name="sunPathFollow" type="PathFollow2D" parent="Camera2D/dayNightCycleLayer/Path2D2"]
+position = Vector2(576, 64)
+
+[node name="sunSprite" type="Sprite2D" parent="Camera2D/dayNightCycleLayer/Path2D2/sunPathFollow"]
+texture = ExtResource("1_gpy20")
+
+[node name="sunDecorationsSprite" type="Sprite2D" parent="Camera2D/dayNightCycleLayer/Path2D2/sunPathFollow"]
+texture = ExtResource("2_5cx1d")
+
+[node name="moonPathFollow" type="PathFollow2D" parent="Camera2D/dayNightCycleLayer/Path2D2"]
+position = Vector2(576, 256)
+rotation = 3.14159
+progress = 1066.84
+
+[node name="Sprite2D" type="Sprite2D" parent="Camera2D/dayNightCycleLayer/Path2D2/moonPathFollow"]
+texture = ExtResource("3_kx5qw")
+
+[node name="Chiva" parent="." instance=ExtResource("10_gpy20")]
+position = Vector2(171, 270)
+
+[node name="ghostNode" type="Node2D" parent="."]
+
+[node name="GhostBase" parent="ghostNode" instance=ExtResource("8_8eley")]
+position = Vector2(1109, 467)
+
+[node name="Backgrounds" type="Node2D" parent="."]
+z_index = -2
+
+[node name="daySkyParallax" type="Parallax2D" parent="Backgrounds"]
+z_index = -4
+z_as_relative = false
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(256, 0)
+repeat_times = 6
+
+[node name="daySkySprite" type="Sprite2D" parent="Backgrounds/daySkyParallax"]
+modulate = Color(1, 1, 1, 0.559091)
+position = Vector2(448, 0)
+texture = ExtResource("3_cjcq4")
+centered = false
+
+[node name="nightSkyParallax" type="Parallax2D" parent="Backgrounds"]
+z_index = -4
+z_as_relative = false
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(256, 0)
+repeat_times = 6
+
+[node name="nightSkySprite" type="Sprite2D" parent="Backgrounds/nightSkyParallax"]
+modulate = Color(1, 1, 1, 0.446667)
+position = Vector2(448, 0)
+texture = ExtResource("9_slok0")
+centered = false
+
+[node name="Parallax2D4" type="Parallax2D" parent="Backgrounds"]
+scroll_scale = Vector2(0.3, 0.3)
+repeat_size = Vector2(256, 0)
+repeat_times = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Backgrounds/Parallax2D4"]
+modulate = Color(1, 1, 1, 0.588235)
+position = Vector2(448, 0)
+texture = ExtResource("8_uolew")
+centered = false
+
+[node name="Parallax2D3" type="Parallax2D" parent="Backgrounds"]
+scroll_scale = Vector2(0.6, 0.6)
+repeat_size = Vector2(256, 0)
+repeat_times = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Backgrounds/Parallax2D3"]
+position = Vector2(448, 0)
+texture = ExtResource("9_cjcq4")
+centered = false
+
+[node name="Parallax2D2" type="Parallax2D" parent="Backgrounds"]
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(256, 0)
+repeat_times = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Backgrounds/Parallax2D2"]
+position = Vector2(448, 0)
+texture = ExtResource("10_slok0")
+centered = false
+
+[node name="Parallax2D" type="Parallax2D" parent="Backgrounds"]
+repeat_size = Vector2(256, 0)
+repeat_times = 6
+limit_begin = Vector2(0, -1e+07)
+
+[node name="Sprite2D" type="Sprite2D" parent="Backgrounds/Parallax2D"]
+position = Vector2(448, 0)
+texture = ExtResource("2_2pblp")
+centered = false
+offset = Vector2(0, 170)
+
+[node name="Structures" type="Node2D" parent="."]
+
+[node name="cookingPot" parent="Structures" instance=ExtResource("2_o0shw")]
+position = Vector2(551, 384)
+
+[node name="Plantings" type="Node2D" parent="Structures"]
+
+[node name="plantNode" parent="Structures/Plantings" instance=ExtResource("1_32uid")]
+position = Vector2(639, 282)
+
+[node name="plantNode2" parent="Structures/Plantings" instance=ExtResource("1_32uid")]
+position = Vector2(409, 322)
+
+[node name="plantNode3" parent="Structures/Plantings" instance=ExtResource("1_32uid")]
+position = Vector2(673, 461)
+
+[node name="DemonStatue" parent="Structures" instance=ExtResource("18_dqdmf")]
+position = Vector2(995, 339)
+script = ExtResource("19_ciqnq")

@@ -1,0 +1,127 @@
+[gd_scene load_steps=11 format=3 uid="uid://detvejo5nq64j"]
+
+[ext_resource type="Texture2D" uid="uid://ut7wn4o74nma" path="res://Main/Misak/misak_shadow.png" id="2_37xny"]
+[ext_resource type="Script" uid="uid://8s8ijd8prgfx" path="res://Main/Misak/MisakState/misak_state_machine.gd" id="2_pqkor"]
+[ext_resource type="Script" uid="uid://dfavmldgqu5nh" path="res://Main/Misak/MisakState/BoardingChiva.gd" id="3_5frcp"]
+[ext_resource type="Script" uid="uid://d3yn71dqwb4gc" path="res://Main/Misak/MisakState/Idle.gd" id="3_wy50p"]
+[ext_resource type="Script" uid="uid://du5nb1v3gi3er" path="res://Main/Misak/MisakState/Wandering.gd" id="4_5frcp"]
+[ext_resource type="Script" uid="uid://c7qa65uiqp11j" path="res://Main/Misak/MisakState/defending.gd" id="7_88kj8"]
+[ext_resource type="AnimationLibrary" uid="uid://ph6ldh63ncyl" path="res://Main/Misak/misakBaseAnimations.res" id="8_88kj8"]
+
+[sub_resource type="GDScript" id="GDScript_pqkor"]
+script/source = "class_name MisakBase
+extends CharacterBody2D
+
+@export var stats : statsBase
+@export var separation_radius := 48.0
+@export var separation_force := 25.0
+
+var target_motion := Vector2.ZERO
+var separation_motion := Vector2.ZERO
+
+@onready var state_machine : StateMachine = %stateMachine
+@onready var state := state_machine.state
+
+@onready var separation_area : Area2D = %separationArea
+@onready var animation_player : AnimationPlayer = %AnimationPlayer
+@onready var pivot_node : Node2D       = %pivotNode
+@onready var head_sprite : Sprite2D    = %headSprite
+
+var near_objects := []
+
+func _ready() -> void:
+	if (head_sprite.vframes * head_sprite.hframes) != 1:
+		head_sprite.frame = randi_range(0, 2)
+
+func _physics_process(delta: float) -> void:
+	if state is misakStateBoardingChiva:
+		return
+	velocity = (target_motion + get_separation_force()) * stats.speed_base
+	move_and_slide()
+
+func jump_from_chiva(target_position : Vector2) -> void:
+	if state is misakStateBoardingChiva:
+		var boarding_chiva_state : misakStateBoardingChiva = state
+		boarding_chiva_state.jump_from_chiva(target_position)
+
+func _on_separation_area_body_entered(body: Node2D) -> void:
+	near_objects.append(body)
+
+func get_separation_force() -> Vector2:
+	var force := Vector2.ZERO
+	near_objects = separation_area.get_overlapping_bodies()
+	if near_objects.is_empty():
+		return Vector2.ZERO
+	for object : Node2D in near_objects:
+		var dist := global_position.distance_to(object.global_position)
+		if dist < separation_radius and dist > 0:
+			force += (global_position - object.global_position).normalized() * (separation_force / dist)
+	return force
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pqkor"]
+radius = 48.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o4hxt"]
+radius = 4.0
+
+[node name="MisakBase" type="CharacterBody2D"]
+motion_mode = 1
+safe_margin = 0.02
+script = SubResource("GDScript_pqkor")
+metadata/_custom_type_script = "uid://bfsmtlojnmoew"
+
+[node name="separationArea" type="Area2D" parent="."]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="separationArea"]
+shape = SubResource("CircleShape2D_pqkor")
+
+[node name="stateMachine" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2_pqkor")
+
+[node name="BoardingChiva" type="Node" parent="stateMachine"]
+script = ExtResource("3_5frcp")
+
+[node name="Idle" type="Node" parent="stateMachine"]
+script = ExtResource("3_wy50p")
+
+[node name="Wandering" type="Node" parent="stateMachine"]
+script = ExtResource("4_5frcp")
+
+[node name="Defending" type="Node" parent="stateMachine"]
+script = ExtResource("7_88kj8")
+
+[node name="shadowSprite" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.588235)
+texture = ExtResource("2_37xny")
+
+[node name="pivotNode" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="weaponSprite" type="Sprite2D" parent="pivotNode"]
+z_index = 1
+position = Vector2(23, 2)
+
+[node name="bodySprite" type="Sprite2D" parent="pivotNode"]
+offset = Vector2(0, -32)
+
+[node name="Node2D" type="Node2D" parent="pivotNode"]
+position = Vector2(0, -72)
+
+[node name="headSprite" type="Sprite2D" parent="pivotNode/Node2D"]
+unique_name_in_owner = true
+offset = Vector2(0, -24)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {
+&"": ExtResource("8_88kj8")
+}
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -32)
+shape = SubResource("CircleShape2D_o4hxt")
+
+[connection signal="body_entered" from="separationArea" to="." method="_on_separation_area_body_entered"]

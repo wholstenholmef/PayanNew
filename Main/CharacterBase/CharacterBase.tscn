@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://cilu7wm206273"]
+
+[ext_resource type="Script" uid="uid://bfsmtlojnmoew" path="res://Main/CharacterBase/character_base.gd" id="1_3qaun"]
+[ext_resource type="Texture2D" uid="uid://ut7wn4o74nma" path="res://Main/Misak/misak_shadow.png" id="1_vysu8"]
+[ext_resource type="AnimationLibrary" uid="uid://6ix3gvpvd0lu" path="res://Main/CharacterBase/CharacterBaseAnimations.res" id="2_67qwi"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_67qwi"]
+radius = 48.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3qaun"]
+radius = 4.0
+
+[node name="CharacterBase" type="CharacterBody2D"]
+script = ExtResource("1_3qaun")
+
+[node name="separationArea" type="Area2D" parent="."]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="separationArea"]
+shape = SubResource("CircleShape2D_67qwi")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {
+&"": ExtResource("2_67qwi")
+}
+
+[node name="shadowSprite" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.588235)
+texture = ExtResource("1_vysu8")
+
+[node name="pivotNode" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="bodySprite" type="Sprite2D" parent="pivotNode"]
+offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -32)
+shape = SubResource("CircleShape2D_3qaun")

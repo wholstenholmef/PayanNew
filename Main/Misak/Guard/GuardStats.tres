@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="statsBase" load_steps=2 format=3 uid="uid://dsocxdow5ohk"]
+
+[ext_resource type="Script" uid="uid://cq1i6l3malsbr" path="res://Main/Stats/stats_base.gd" id="1_644ra"]
+
+[resource]
+script = ExtResource("1_644ra")
+health_base = 45.0
+speed_base = 150.0
+flee_speed_base = 75.0
+damage_base = 4.0
+metadata/_custom_type_script = "uid://cq1i6l3malsbr"

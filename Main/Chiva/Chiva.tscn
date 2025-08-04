@@ -1,0 +1,56 @@
+[gd_scene load_steps=7 format=3 uid="uid://d03bs6qdiajfo"]
+
+[ext_resource type="Script" uid="uid://bd0105ownjsm6" path="res://Main/Chiva/chiva.gd" id="1_fo8qk"]
+[ext_resource type="Texture2D" uid="uid://blpbu4gxvt5hf" path="res://Main/Chiva/chiva.png" id="1_l8ewp"]
+[ext_resource type="Texture2D" uid="uid://feggssq701pk" path="res://Main/Chiva/chiva_shadow.png" id="1_n3g1x"]
+[ext_resource type="PackedScene" uid="uid://dyevijtdlhsuf" path="res://Main/Misak/Guard/misak_guard.tscn" id="2_p433y"]
+[ext_resource type="PackedScene" uid="uid://dtjh5tmi0tu8q" path="res://Main/Misak/Cooker/misak_cooker.tscn" id="3_8t1s2"]
+
+[sub_resource type="Curve2D" id="Curve2D_n3g1x"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -122, -50, 0, 0, 0, 0, -28, -57, 0, 0, 0, 0, 79, -48)
+}
+point_count = 3
+
+[node name="Chiva" type="StaticBody2D" groups=["Chiva"]]
+script = ExtResource("1_fo8qk")
+
+[node name="MisakNode" type="Node2D" parent="."]
+unique_name_in_owner = true
+y_sort_enabled = true
+position = Vector2(0, -146)
+
+[node name="misakGuard" parent="MisakNode" instance=ExtResource("2_p433y")]
+position = Vector2(43, 0)
+
+[node name="misakGuard2" parent="MisakNode" instance=ExtResource("2_p433y")]
+position = Vector2(-31, -1)
+
+[node name="misakCooker" parent="MisakNode" instance=ExtResource("3_8t1s2")]
+position = Vector2(5, 0)
+
+[node name="misakJumpMarker" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(224, 0)
+
+[node name="shadowSprite" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.784314)
+texture = ExtResource("1_n3g1x")
+offset = Vector2(0, -96)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_l8ewp")
+offset = Vector2(0, -96)
+
+[node name="rooftopPath" type="Path2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -96)
+curve = SubResource("Curve2D_n3g1x")
+
+[node name="randomPathMarker" type="PathFollow2D" parent="rooftopPath"]
+unique_name_in_owner = true
+position = Vector2(78.9999, -48)
+rotation = 0.0839146
+progress = 201.638
+rotates = false
+loop = false

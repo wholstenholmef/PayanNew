@@ -1,0 +1,84 @@
+[gd_scene load_steps=12 format=3 uid="uid://42aocntvgmwa"]
+
+[ext_resource type="PackedScene" uid="uid://cilu7wm206273" path="res://Main/CharacterBase/CharacterBase.tscn" id="1_508uk"]
+[ext_resource type="Script" uid="uid://8s8ijd8prgfx" path="res://Main/Misak/MisakState/misak_state_machine.gd" id="2_m4kao"]
+[ext_resource type="Script" uid="uid://ckkehs1l7acob" path="res://Main/Misak/misak_character.gd" id="2_t22f1"]
+[ext_resource type="Script" uid="uid://dfavmldgqu5nh" path="res://Main/Misak/MisakState/BoardingChiva.gd" id="3_wcrjn"]
+[ext_resource type="Script" uid="uid://d3yn71dqwb4gc" path="res://Main/Misak/MisakState/Idle.gd" id="4_t22f1"]
+[ext_resource type="Script" uid="uid://du5nb1v3gi3er" path="res://Main/Misak/MisakState/Wandering.gd" id="5_utw3c"]
+[ext_resource type="Script" uid="uid://c7qa65uiqp11j" path="res://Main/Misak/MisakState/defending.gd" id="6_it4fl"]
+[ext_resource type="AnimationLibrary" uid="uid://ph6ldh63ncyl" path="res://Main/Misak/misakBaseAnimations.res" id="7_wcrjn"]
+[ext_resource type="AnimationLibrary" uid="uid://6ix3gvpvd0lu" path="res://Main/CharacterBase/CharacterBaseAnimations.res" id="8_utw3c"]
+
+[sub_resource type="Animation" id="Animation_utw3c"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pivotNode:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("pivotNode:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_it4fl"]
+_data = {
+&"RESET": SubResource("Animation_utw3c")
+}
+
+[node name="misakCharacter" instance=ExtResource("1_508uk")]
+script = ExtResource("2_t22f1")
+
+[node name="stateMachine" type="Node" parent="." index="0"]
+unique_name_in_owner = true
+script = ExtResource("2_m4kao")
+
+[node name="BoardingChiva" type="Node" parent="stateMachine" index="0"]
+script = ExtResource("3_wcrjn")
+
+[node name="Idle" type="Node" parent="stateMachine" index="1"]
+script = ExtResource("4_t22f1")
+
+[node name="Wandering" type="Node" parent="stateMachine" index="2"]
+script = ExtResource("5_utw3c")
+
+[node name="Defending" type="Node" parent="stateMachine" index="3"]
+script = ExtResource("6_it4fl")
+
+[node name="AnimationPlayer" parent="." index="2"]
+libraries = {
+&"": SubResource("AnimationLibrary_it4fl"),
+&"CharacterBaseAnimations": ExtResource("8_utw3c"),
+&"misakBaseAnimations": ExtResource("7_wcrjn")
+}
+autoplay = "misakBaseAnimations/Spawn"
+
+[node name="bodySprite" parent="pivotNode" index="0"]
+offset = Vector2(0, -48)
+
+[node name="weaponSprite" type="Sprite2D" parent="pivotNode" index="1"]
+z_index = 1
+position = Vector2(23, 2)
+
+[node name="Node2D" type="Node2D" parent="pivotNode" index="2"]
+position = Vector2(0, -72)
+
+[node name="headSprite" type="Sprite2D" parent="pivotNode/Node2D" index="0"]
+unique_name_in_owner = true
+position = Vector2(0, -3)

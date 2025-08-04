@@ -1,0 +1,92 @@
+[gd_scene load_steps=16 format=3 uid="uid://cao23fddp5p70"]
+
+[ext_resource type="PackedScene" uid="uid://cilu7wm206273" path="res://Main/CharacterBase/CharacterBase.tscn" id="1_agvub"]
+[ext_resource type="AnimationLibrary" uid="uid://d3ahdy8vli8rk" path="res://Main/Enemies/Ghost/ghostAnimations.res" id="2_4fab1"]
+[ext_resource type="Script" uid="uid://du5d0lew2hg41" path="res://Main/Enemies/ghost_character.gd" id="2_mrv57"]
+[ext_resource type="Resource" uid="uid://c1nshjvp6pf17" path="res://Main/Stats/Enemies/ghostEnemy.tres" id="3_s1ti1"]
+[ext_resource type="Texture2D" uid="uid://rtd08p7tdnjx" path="res://Main/Enemies/Ghost/ghost_sheet.png" id="3_sfl6w"]
+[ext_resource type="Texture2D" uid="uid://6gj1uqwwddfe" path="res://Main/Enemies/Ghost/ghost_decoration_sheet.png" id="4_sfl6w"]
+[ext_resource type="Texture2D" uid="uid://crubghmpofiw5" path="res://Assets/LightTextures/ghost_light_160.png" id="6_eq5fr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrv57"]
+atlas = ExtResource("3_sfl6w")
+region = Rect2(0, 0, 64, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eq5fr"]
+atlas = ExtResource("3_sfl6w")
+region = Rect2(64, 0, 64, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1ti1"]
+atlas = ExtResource("3_sfl6w")
+region = Rect2(128, 0, 64, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k6fac"]
+atlas = ExtResource("3_sfl6w")
+region = Rect2(192, 0, 64, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_upjw1"]
+atlas = ExtResource("3_sfl6w")
+region = Rect2(256, 0, 64, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_08sj6"]
+atlas = ExtResource("3_sfl6w")
+region = Rect2(320, 0, 64, 104)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pd361"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mrv57")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eq5fr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1ti1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k6fac")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_upjw1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_08sj6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_s1ti1"]
+blend_mode = 1
+
+[node name="ghostCharacter" groups=["PlayerTarget"] instance=ExtResource("1_agvub")]
+script = ExtResource("2_mrv57")
+stats = ExtResource("3_s1ti1")
+
+[node name="AnimationPlayer" parent="." index="1"]
+libraries = {
+&"ghostAnimations": ExtResource("2_4fab1")
+}
+autoplay = "ghostAnimations/RESET"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="pivotNode" index="0"]
+sprite_frames = SubResource("SpriteFrames_pd361")
+autoplay = "default"
+frame_progress = 0.882296
+offset = Vector2(0, -48)
+
+[node name="bodySprite" parent="pivotNode" index="1"]
+texture = ExtResource("4_sfl6w")
+offset = Vector2(0, -58)
+hframes = 3
+frame = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="5"]
+modulate = Color(1, 1, 1, 0.588235)
+z_index = 1
+material = SubResource("CanvasItemMaterial_s1ti1")
+position = Vector2(0, 10)
+scale = Vector2(2.5, 1.5)
+texture = ExtResource("6_eq5fr")
